@@ -1,13 +1,13 @@
 /* Notebook: a lab notebook on graph paper. Ink-ruled sheets with hard shadows, blue-pen links, red-pen marks. */
 :root {
   color-scheme: light;
-  --paper: #f2f0e9;
-  --grid: rgb(38 52 84 / 7%);
-  --sheet: #fffefb;
+  --paper: #e9e5da;
+  --grid: rgb(38 52 84 / 6.5%);
+  --sheet: #f8f5ec;
   --ink: #16181d;
   --text: #2b2e35;
   --muted: #5d616a;
-  --hair: #dedbd1;
+  --hair: #d9d3c6;
   --blue: #2348c4;
   --blue-soft: #e5eafb;
   --red: #d33b29;
