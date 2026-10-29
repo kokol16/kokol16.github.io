@@ -78,6 +78,15 @@ const navLinks = document.querySelectorAll('.nav-link');
 navLinks.forEach(link => link.addEventListener('click', () => {
   navLinks.forEach(item => item.classList.toggle('active', item === link));
 }));
+if ('IntersectionObserver' in window) {
+  const spy = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) navLinks.forEach(item => item.classList.toggle('active', item.getAttribute('href') === `#${entry.target.id}`));
+  }), { rootMargin: '-30% 0px -65% 0px' });
+  navLinks.forEach(link => {
+    const section = document.querySelector(link.getAttribute('href'));
+    if (section) spy.observe(section);
+  });
+}
 
 document.querySelector('.bug-button').addEventListener('click', event => {
   const button = event.currentTarget;
