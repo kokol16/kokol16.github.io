@@ -1,13 +1,19 @@
 # Georgios Kokolakis
 
-A personal portfolio in a dark pixel style.
+Academic homepage: https://kokol16.github.io/
 
-Live site: https://kokol16.github.io
+A static website with publications, research experience, education, and a downloadable CV. The page uses HTML, CSS, and JavaScript without a build step.
 
-The site is self-contained in `index.html`, including its CSS, JavaScript, fonts, and SVG artwork. No build tools or paid services are needed.
+## Edit the site
 
-Font licenses are in `FONT-LICENSES.txt`.
+- `index.html` contains the biography and publication entries.
+- `style.css` contains the responsive layout and research illustrations.
+- `script.js` handles publication filters, summaries, and BibTeX citations.
+- `Georgios-Kokolakis-CV.pdf` is the current CV downloaded from Overleaf on October 29, 2026.
+- `.nojekyll` enables direct static hosting.
 
-To preview locally, run `python3 -m http.server 8765` in this folder and open `http://localhost:8765`.
+Replace the PDF with the latest compiled CV to update the download. Update citation metadata in `script.js` when editing publications.
 
-To publish, select `main` and `/ (root)` in Settings → Pages.
+To preview locally, run `python3 -m http.server 8766` from this folder. GitHub Pages serves the `main` branch from the repository root.
+
+Google Fonts supplies DM Sans and Source Serif 4, with system font fallbacks. The site has no analytics or tracking scripts.
