@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="citation_title" content="FuzzWarp: GPU-aware Memory Error Detection in Deep Learning Frameworks">
+  <meta name="citation_author" content="Georgios Kokolakis">
+  <meta name="citation_author" content="Neophytos Christou">
+  <meta name="citation_author" content="Mohamed Tarek Ibn Ziad">
+  <meta name="citation_author" content="Vaggelis Atlidakis">
+  <meta name="citation_author" content="Angelos D. Keromytis">
+  <meta name="citation_author" content="Vasileios P. Kemerlis">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="Network and Distributed System Security Symposium (NDSS 2027)">
+  <meta name="citation_isbn" content="978-1-970672-09-1">
+  <meta name="citation_doi" content="10.14722/ndss.2027.230306">
+  <meta name="citation_pdf_url" content="https://kokol16.github.io/fuzzwarp.ndss27.pdf">
+  <link rel="canonical" href="https://kokol16.github.io/fuzzwarp.html">
+  <title>FuzzWarp: GPU-aware Memory Error Detection in Deep Learning Frameworks</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .paper-page { display: block; max-width: 960px; margin: 1.5rem auto; padding: 0 0 1.5rem; }
+    .paper-page .sheet { padding: clamp(1.25rem, 3vw, 2.5rem); }
+    .paper-page h1 { margin: .3rem 0 .6rem; font-size: clamp(1.65rem, 3vw, 2.5rem); line-height: 1.15; }
+    .paper-page .paper-authors { margin: .5rem 0; line-height: 1.5; }
+    .paper-page .paper-venue { margin: .4rem 0 1rem; }
+    .paper-page h2 { font-size: 1.2rem; margin: 1.1rem 0 .4rem; }
+    .paper-page .abstract p { margin: .6rem 0; line-height: 1.48; }
+    .paper-page .full-text { display: inline-block; margin-top: .4rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="wrap paper-page">
+    <article class="sheet">
+      <a href="./#publications">← Publications</a>
+      <h1>FuzzWarp: GPU-aware Memory Error Detection in Deep Learning Frameworks</h1>
+      <p class="paper-authors">Georgios Kokolakis, Neophytos Christou, Mohamed Tarek Ibn Ziad, Vaggelis Atlidakis, Angelos D. Keromytis, Vasileios P. Kemerlis</p>
+      <p class="paper-venue">Network and Distributed System Security Symposium (NDSS 2027), to appear</p>
+      <a class="full-text" href="fuzzwarp.ndss27.pdf">Read the full paper (PDF)</a>
+      <section class="abstract" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+      <p>We present FuzzWarp, a GPU-aware fuzzer for detecting memory-safety violations in GPU kernels of Deep Learning (DL) frameworks. Unlike existing fuzzers for DL code, which predominantly target high-level Python APIs—and hence may miss GPU-specific execution paths, silently trigger CPU fallback behavior, or lack effective oracles for detecting GPU memory errors—, FuzzWarp takes a bottom-up approach that directly targets low-level GPU kernels. More specifically, it obtains precise control over device dispatch and mutates kernel inputs with dimension-product overflows, boundary values, and zero-dimension tensors.</p>
+      <p>FuzzWarp integrates three mechanisms into a DL framework’s host-to-GPU execution path: (1) dispatch verification, which confirms that each input reaches the intended GPU kernel before fuzzing it (29–44% of inputs from existing fuzzers do not); (2) device-aware allocation, which creates each mutated tensor through the framework’s allocator on the device the kernel expects; and (3) asynchronous fault attribution, which synchronizes the GPU after every mutation and checks device memory accesses with NVIDIA’s Compute Sanitizer, so that each fault is attributed to the mutation that caused it.</p>
+      <p>FuzzWarp synthesizes Proof-of-Vulnerability (PoV) snippets that lift low-level kernel errors back to reproducible high-level Python API calls. It consistently outperformed state-of-the-art DL fuzzers across multiple TensorFlow versions, and uncovered 99 previously unknown GPU-specific memory-safety bugs in TensorFlow and PyTorch (of which 62 are acknowledged and 37 have been fixed or have approved fixes already). Finally, we validate an end-to-end scenario remotely triggering one of FuzzWarp’s uncovered bugs by submitting a crafted, oversized request to a vulnerable model served by the NVIDIA Triton Inference Server.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
