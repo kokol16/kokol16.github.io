@@ -78,7 +78,7 @@
       <button type="button" data-filter="systems" aria-pressed="false">Systems security</button>
       <button type="button" data-filter="hardware" aria-pressed="false">Hardware security</button>
     </div>
-    <p class="sr-only" id="filter-status" aria-live="polite">Showing 3 selected publications.</p>
+    <p class="sr-only" id="filter-status" aria-live="polite">Showing 4 selected publications.</p>
 
     <div class="publication-list">
     <article class="publication" data-categories="selected systems" id="fuzzwarp">
@@ -89,6 +89,15 @@
         <p class="paper-description">GPU-aware fuzzing for CUDA kernels in TensorFlow and PyTorch.</p>
         <div class="paper-actions"><a href="fuzzwarp.html">Details</a><a href="https://cs.brown.edu/people/vpk/papers/fuzzwarp.ndss27.pdf" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a><button type="button" class="summary-toggle" aria-expanded="false" aria-controls="summary-fuzzwarp">Overview <span aria-hidden="true">+</span></button><button type="button" class="cite-button" data-cite="fuzzwarp">Cite</button></div>
         <div class="paper-summary" id="summary-fuzzwarp" hidden><p>FuzzWarp combines dispatch verification, device-aware tensor allocation, and asynchronous fault attribution with NVIDIA Compute Sanitizer. It found 99 previously unknown GPU memory-safety bugs, with 62 acknowledged by developers and 37 fixed or approved upstream.</p></div>
+      </div>
+    </article>
+
+    <article class="publication" data-categories="selected systems" id="dirtyrand">
+      <div class="paper-meta"><span class="venue">USENIX Security 2027</span><span class="topic">Kernel security</span></div>
+      <div class="paper-body">
+        <h3>DirtyRand: Data-only Attacks against the Linux Kernel RNG</h3>
+        <p class="authors">A. J. Gaidis, R. Chou, <strong>G. Kokolakis</strong>, V. P. Kemerlis</p>
+        <p class="paper-description">Studying how corruption of the kernel's random number generator compromises defenses that depend on it.</p>
       </div>
     </article>
 
@@ -120,15 +129,6 @@
         <p class="paper-description">Making honeypot deployment easier for security researchers.</p>
         <div class="paper-actions"><a href="https://link.springer.com/chapter/10.1007/978-3-031-25460-4_18" target="_blank" rel="noopener">Publication <span aria-hidden="true">↗</span></a><button type="button" class="summary-toggle" aria-expanded="false" aria-controls="summary-honey">Overview <span aria-hidden="true">+</span></button><button type="button" class="cite-button" data-cite="honeychart">Cite</button></div>
         <div class="paper-summary" id="summary-honey" hidden><p>HoneyChart generates Helm charts for open-source honeypots through a web interface, streamlining their deployment on Kubernetes.</p></div>
-      </div>
-    </article>
-
-    <article class="publication" data-categories="all systems" id="dirtyrand" hidden>
-      <div class="paper-meta"><span class="venue preprint">Under submission</span><span class="topic">Kernel security</span></div>
-      <div class="paper-body">
-        <h3>DirtyRand: Data-only Attacks against the Linux Kernel RNG</h3>
-        <p class="authors">A. J. Gaidis, R. Chou, <strong>G. Kokolakis</strong>, V. P. Kemerlis</p>
-        <p class="paper-description">Studying how corruption of the kernel's random number generator compromises defenses that depend on it.</p>
       </div>
     </article>
 
