@@ -54,9 +54,9 @@ h2 { font-size: 30px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em
 .quiet-link { color: var(--blue); }
 
 /* Intro */
-.intro-grid { display: grid; grid-template-columns: 76px minmax(0, 1fr) 39%; gap: 0 18px; }
+.intro-grid { display: grid; grid-template-columns: 92px minmax(0, 1fr) 39%; gap: 0 18px; }
 .intro-copy { display: contents; }
-.portrait { width: 76px; height: auto; align-self: center; border-radius: 50%; border: var(--border); }
+.portrait { width: 92px; height: auto; align-self: center; border-radius: 50%; border: var(--border); box-shadow: 2px 2px 0 var(--ink); }
 .intro-grid .role, .intro-grid .bio, .intro-grid .contact-links { grid-column: 1 / 3; }
 @media (min-width: 981px) {
   .intro-grid .stack { grid-area: 1 / 3 / 5 / 4; margin-left: 20px; }
@@ -164,7 +164,7 @@ dialog::backdrop { background: rgb(22 24 29 / 35%); }
 @media (max-width: 980px) {
   :root { --gutter: 44px; }
   .intro-grid { grid-template-columns: auto 1fr; gap: 0 5%; }
-  .portrait { grid-column: 1; width: clamp(56px, 16vw, 72px); align-self: center; }
+  .portrait { grid-column: 1; width: clamp(64px, 18vw, 84px); align-self: center; }
   .intro h1 { align-self: center; font-size: clamp(26px, 8.5vw, 46px); }
   .intro-grid .role, .intro-grid .bio, .intro-grid .contact-links, .intro-grid .stack { grid-column: 1 / -1; }
   .intro-grid .stack { margin-top: 36px; }
