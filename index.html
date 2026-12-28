@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Georgios Kokolakis is a Ph.D. student at Georgia Tech researching systems security, fuzzing, GPU memory safety, and hardware security.">
-  <meta name="theme-color" content="#e9e5da">
+  <meta name="theme-color" content="#fffefa">
   <link rel="canonical" href="https://kokol16.github.io/">
   <meta property="og:title" content="Georgios Kokolakis · Systems Security">
   <meta property="og:description" content="Ph.D. student at Georgia Tech studying systems security, GPU memory safety, fuzzing, and hardware security.">
@@ -25,163 +25,204 @@
     "sameAs": ["https://scholar.google.com/citations?user=Gk-DPKAAAAAJ", "https://github.com/kokol16", "https://www.linkedin.com/in/georgios-kokolakis"]
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4c248b3">
-  <script src="script.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="bug.svg">
+  <link rel="stylesheet" href="style.css?v=20261228">
+  <script src="script.js?v=20261228" defer></script>
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#about">Skip to content</a>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a href="#about" class="wordmark">Georgios Kokolakis</a>
-    <nav aria-label="Main navigation">
-      <a class="nav-link active" href="#about">About</a>
-      <a class="nav-link" href="#publications">Publications</a>
-      <a class="nav-link" href="#experience">Experience</a>
-      <a class="cv-link" href="Georgios-Kokolakis-CV.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
-    </nav>
-  </div>
+<header class="wrap site-header">
+  <a class="home" href="#top" aria-label="kokol16, home">
+    <img src="bug.svg" width="32" height="32" alt="">
+    <span>kokol16</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
+    <a href="Georgios-Kokolakis-CV.pdf" target="_blank" rel="noopener">CV <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M4 4h8v8"/></svg></a>
+  </nav>
 </header>
 
 <main class="wrap">
-  <section class="sheet intro" id="about" aria-labelledby="name">
-    <p class="tab" aria-hidden="true"><b>00</b> About</p>
-    <div class="intro-grid">
-      <img class="portrait" src="georgios.webp" alt="Georgios Kokolakis" width="92" height="92" style="max-width:92px;border-radius:50%">
-      <div class="intro-copy">
-        <h1 id="name">Georgios Kokolakis</h1>
-        <p class="role">Ph.D. student in Electrical &amp; Computer Engineering<br><strong>Georgia Institute of Technology</strong> · Atlanta, Georgia</p>
-        <div class="bio">
-          <p>I'm a Ph.D. student and security researcher in the <a href="https://astrolavos.gatech.edu/" target="_blank" rel="noopener">Astrolavos Lab</a> at Georgia Tech, advised by Angelos D. Keromytis and working closely with Vasilis Kemerlis.</p>
-          <p>My interests lie in building fuzzers for GPU kernels and trusted execution environments. I have also worked on hardware trojans and Linux kernel exploitation.</p>
-          <p>Before Georgia Tech, I studied Computer Science at the University of Crete, where I worked with Sotiris Ioannidis.</p>
-        </div>
-        <div class="contact-links" aria-label="Contact and profiles">
-          <a href="mailto:gkokolakis6@gatech.edu"><span aria-hidden="true">✉</span> Email</a>
-          <a href="https://scholar.google.com/citations?user=Gk-DPKAAAAAJ" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/kokol16" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/in/georgios-kokolakis" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a href="Georgios-Kokolakis-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-      <figure class="stack" aria-labelledby="stack-caption">
-        <figcaption id="stack-caption">Across the stack, software to hardware</figcaption>
-        <ol>
-          <li class="layer"><span class="layer-name">ML frameworks</span><span class="layer-tags"><span>FuzzWarp</span></span></li>
-          <li class="layer"><span class="layer-name">GPU kernels</span><span class="layer-tags"><span>FuzzWarp</span></span></li>
-          <li class="layer"><span class="layer-name">OS kernel</span><span class="layer-tags"><span>DirtyRand</span></span></li>
-          <li class="layer hardware"><span class="layer-name">Hardware · RTL</span><span class="layer-tags"><span>Trojans ×2</span></span></li>
-        </ol>
-      </figure>
+  <section id="about" aria-labelledby="name">
+    <h1 id="name">Georgios Kokolakis</h1>
+    <picture>
+      <source media="(max-width: 700px)" srcset="georgios.webp">
+      <img class="portrait" src="georgios-portrait.webp" alt="Georgios Kokolakis" width="560" height="560">
+    </picture>
+    <div class="bio">
+      <p>I’m a Ph.D. student in Electrical and Computer Engineering at Georgia Tech, advised by Angelos D. Keromytis in the <a href="https://astrolavos.gatech.edu/">Astrolavos Lab</a>. I also work closely with Vasilis Kemerlis.</p>
+      <p>I build fuzzers for GPU kernels and trusted execution environments. My research interests include program analysis and memory safety on CPUs and GPUs. I’ve also worked on hardware Trojans and Linux kernel exploitation.</p>
+      <p>Before Georgia Tech, I studied computer science at the University of Crete, where I worked with Sotiris Ioannidis.</p>
     </div>
-    <div class="interests-strip">
-      <p class="label">Research interests</p>
-      <ul class="interests"><li>Fuzzing &amp; program analysis</li><li>CPU / GPU memory safety</li><li>Hardware security</li></ul>
-    </div>
+    <ul class="contacts" aria-label="Contact and profiles">
+      <li><a href="mailto:gkokolakis6@gatech.edu">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+        gkokolakis6@gatech.edu</a></li>
+      <li><a href="https://scholar.google.com/citations?user=Gk-DPKAAAAAJ">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 0 8.5 12 15l10-5.4V17h1.5V8.25ZM5 13v5q7 5.8 14 0v-5l-7 3.8Z"/></svg>
+        Google Scholar</a></li>
+      <li><a href="https://github.com/kokol16">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.22c.57.1.78-.25.78-.55v-2.14c-3.17.69-3.84-1.35-3.84-1.35-.52-1.32-1.26-1.67-1.26-1.67-1.04-.7.08-.7.08-.7 1.14.09 1.74 1.18 1.74 1.18 1.02 1.75 2.67 1.25 3.32.96.1-.74.4-1.24.73-1.53-2.53-.28-5.2-1.26-5.2-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.14 1.17a10.8 10.8 0 0 1 5.71 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.23 2.75.12 3.04a4.4 4.4 0 0 1 1.17 3.07c0 4.39-2.67 5.35-5.22 5.63.41.36.78 1.05.78 2.11v3.15c0 .3.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg>
+        GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/georgios-kokolakis">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M3.5 1.5h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2ZM5 9.5H8v10H5ZM6.5 4a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Zm4 5.5v10h3v-5.4c0-2.7 3.5-3.1 3.5 0v5.4h3V13c0-4.7-5-4.5-6.5-2.3V9.5Z"/></svg>
+        LinkedIn</a></li>
+    </ul>
   </section>
 
-  <section class="sheet" id="publications" aria-labelledby="publications-title">
-    <p class="tab" aria-hidden="true"><b>01</b> Research</p>
-    <div class="sheet-head">
-      <h2 id="publications-title">Publications &amp; preprints</h2>
-      <span class="section-note">Selected work, newest first</span>
+  <section id="publications" aria-labelledby="publications-title">
+    <div class="section-heading">
+      <h2 id="publications-title">Publications</h2>
+      <div class="filters" role="group" aria-label="Filter publications" hidden>
+        <button type="button" data-filter="selected" aria-pressed="true">Selected</button>
+        <button type="button" data-filter="all" aria-pressed="false">All</button>
+        <button type="button" aria-label="Systems security" data-filter="systems" aria-pressed="false">Systems</button>
+        <button type="button" aria-label="Hardware security" data-filter="hardware" aria-pressed="false">Hardware</button>
+      </div>
     </div>
-    <div class="publication-filters" role="group" aria-label="Filter publications">
-      <button type="button" data-filter="selected" aria-pressed="true">Selected</button>
-      <button type="button" data-filter="all" aria-pressed="false">All work <span class="filter-count">6</span></button>
-      <button type="button" data-filter="systems" aria-pressed="false">Systems security</button>
-      <button type="button" data-filter="hardware" aria-pressed="false">Hardware security</button>
-    </div>
-    <p class="sr-only" id="filter-status" aria-live="polite">Showing 4 selected publications.</p>
+    <p class="sr-only" id="filter-status" aria-live="polite"></p>
 
-    <div class="publication-list">
-    <article class="publication" data-categories="selected systems" id="fuzzwarp">
-      <div class="paper-meta"><span class="venue">NDSS 2027</span><span class="topic">GPU memory safety</span></div>
-      <div class="paper-body">
-        <h3>FuzzWarp: GPU-Aware Memory Error Detection in Deep Learning Frameworks</h3>
-        <p class="authors"><strong>G. Kokolakis</strong>, N. Christou, M. T. Ibn Ziad, V. Atlidakis, A. D. Keromytis, V. P. Kemerlis</p>
-        <p class="paper-description">GPU-aware fuzzing for CUDA kernels in TensorFlow and PyTorch.</p>
-        <div class="paper-actions"><a href="fuzzwarp.html">Details</a><a href="https://cs.brown.edu/people/vpk/papers/fuzzwarp.ndss27.pdf" target="_blank" rel="noopener">PDF <span aria-hidden="true">↗</span></a><button type="button" class="summary-toggle" aria-expanded="false" aria-controls="summary-fuzzwarp">Overview <span aria-hidden="true">+</span></button><button type="button" class="cite-button" data-cite="fuzzwarp">Cite</button></div>
-        <div class="paper-summary" id="summary-fuzzwarp" hidden><p>FuzzWarp combines dispatch verification, device-aware tensor allocation, and asynchronous fault attribution with NVIDIA Compute Sanitizer. It found 99 previously unknown GPU memory-safety bugs, with 62 acknowledged by developers and 37 fixed or approved upstream.</p></div>
+    <article class="publication entry" data-categories="selected systems" id="fuzzwarp">
+      <div class="venue">NDSS<span>2027</span></div>
+      <div>
+        <h3><a href="fuzzwarp.html">FuzzWarp: GPU-Aware Memory Error Detection in Deep Learning Frameworks</a></h3>
+        <p class="authors"><strong>G.&nbsp;Kokolakis</strong>, N.&nbsp;Christou, M.&nbsp;T.&nbsp;Ibn&nbsp;Ziad, V.&nbsp;Atlidakis, A.&nbsp;D.&nbsp;Keromytis, V.&nbsp;P.&nbsp;Kemerlis</p>
+        <div class="paper-actions">
+          <a href="fuzzwarp.html">Paper page</a>
+          <a href="https://cs.brown.edu/people/vpk/papers/fuzzwarp.ndss27.pdf">PDF</a>
+          <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="summary-fuzzwarp">Overview</button>
+          <button type="button" data-cite="fuzzwarp">BibTeX</button>
+        </div>
+        <p class="paper-summary" id="summary-fuzzwarp">FuzzWarp combines dispatch verification, device-aware tensor allocation, and asynchronous fault attribution with NVIDIA Compute Sanitizer. It found 99 previously unknown GPU memory-safety bugs, with 62 acknowledged by developers and 37 fixed or approved upstream.</p>
       </div>
     </article>
 
-    <article class="publication" data-categories="selected systems" id="dirtyrand">
-      <div class="paper-meta"><span class="venue">USENIX Security 2027</span><span class="topic">Kernel security</span></div>
-      <div class="paper-body">
+    <article class="publication entry" data-categories="selected systems" id="dirtyrand">
+      <div class="venue">USENIX Security<span>2027</span></div>
+      <div>
         <h3>DirtyRand: Data-only Attacks against the Linux Kernel RNG</h3>
-        <p class="authors">A. J. Gaidis, R. Chou, <strong>G. Kokolakis</strong>, V. P. Kemerlis</p>
+        <p class="authors">A.&nbsp;J.&nbsp;Gaidis, R.&nbsp;Chou, <strong>G.&nbsp;Kokolakis</strong>, V.&nbsp;P.&nbsp;Kemerlis</p>
         <p class="paper-description">Studying how corruption of the kernel's random number generator compromises defenses that depend on it.</p>
       </div>
     </article>
 
-    <article class="publication" data-categories="selected hardware" id="abstractions">
-      <div class="paper-meta"><span class="venue preprint">Preprint · 2026</span><span class="topic">Hardware security</span></div>
-      <div class="paper-body">
-        <h3>Exploiting Software-level Abstractions To Support Practical Hardware Trojan Attacks</h3>
-        <p class="authors">A. Moschos, K. Valakuzhy, <strong>G. Kokolakis</strong>, F. Monrose, A. D. Keromytis</p>
-        <div class="paper-actions"><a href="https://arxiv.org/abs/2609.23173" target="_blank" rel="noopener">arXiv <span aria-hidden="true">↗</span></a><button type="button" class="cite-button" data-cite="abstractions">Cite</button></div>
+    <article class="publication entry" data-categories="selected hardware" id="abstractions">
+      <div class="venue">Preprint<span>2026</span></div>
+      <div>
+        <h3><a href="https://arxiv.org/abs/2609.23173">Exploiting Software-level Abstractions To Support Practical Hardware Trojan Attacks</a></h3>
+        <p class="authors">A.&nbsp;Moschos, K.&nbsp;Valakuzhy, <strong>G.&nbsp;Kokolakis</strong>, F.&nbsp;Monrose, A.&nbsp;D.&nbsp;Keromytis</p>
+        <div class="paper-actions">
+          <a href="https://arxiv.org/abs/2609.23173">arXiv</a>
+          <button type="button" data-cite="abstractions">BibTeX</button>
+        </div>
       </div>
     </article>
 
-    <article class="publication" data-categories="selected hardware" id="hardware-trojans">
-      <div class="paper-meta"><span class="venue">AIHWS / ACNS 2024</span><span class="topic">Hardware security</span></div>
-      <div class="paper-body">
-        <h3>Harnessing the Power of General-Purpose LLMs in Hardware Trojan Design</h3>
-        <p class="authors"><strong>G. Kokolakis</strong>, A. Moschos, A. D. Keromytis</p>
-        <p class="paper-description">Connecting system security properties to RTL using large language models.</p>
-        <div class="paper-actions"><a href="https://astrolavos.gatech.edu/2024/03/30/AIHWS2024/" target="_blank" rel="noopener">Publication <span aria-hidden="true">↗</span></a><button type="button" class="summary-toggle" aria-expanded="false" aria-controls="summary-hardware">Overview <span aria-hidden="true">+</span></button><button type="button" class="cite-button" data-cite="hardware">Cite</button></div>
-        <div class="paper-summary" id="summary-hardware" hidden><p>This work explores using general-purpose LLMs to map system-level security properties to RTL in RISC-V cores and insert hardware trojans that undermine host security.</p></div>
+    <article class="publication entry" data-categories="selected hardware" id="hardware-trojans">
+      <div class="venue">AIHWS / ACNS<span>2024</span></div>
+      <div>
+        <h3><a href="https://astrolavos.gatech.edu/2024/03/30/AIHWS2024/">Harnessing the Power of General-Purpose LLMs in Hardware Trojan Design</a></h3>
+        <p class="authors"><strong>G.&nbsp;Kokolakis</strong>, A.&nbsp;Moschos, A.&nbsp;D.&nbsp;Keromytis</p>
+        <div class="paper-actions">
+          <a href="https://astrolavos.gatech.edu/2024/03/30/AIHWS2024/">Publication</a>
+          <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="summary-hardware-trojans">Overview</button>
+          <button type="button" data-cite="hardware">BibTeX</button>
+        </div>
+        <p class="paper-summary" id="summary-hardware-trojans">This work explores using general-purpose LLMs to map system-level security properties to RTL in RISC-V cores and insert hardware trojans that undermine host security.</p>
       </div>
     </article>
 
-    <article class="publication" data-categories="all systems" id="honeychart" hidden>
-      <div class="paper-meta"><span class="venue">ESORICS Workshops 2022</span><span class="topic">Security infrastructure</span></div>
-      <div class="paper-body">
-        <h3>HoneyChart: Automated Honeypot Management over Kubernetes</h3>
-        <p class="authors"><strong>G. Kokolakis</strong>, G. Ntousakis, I. Karatsoris, S. Antonatos, M. Athanatos, S. Ioannidis</p>
-        <p class="paper-description">Making honeypot deployment easier for security researchers.</p>
-        <div class="paper-actions"><a href="https://link.springer.com/chapter/10.1007/978-3-031-25460-4_18" target="_blank" rel="noopener">Publication <span aria-hidden="true">↗</span></a><button type="button" class="summary-toggle" aria-expanded="false" aria-controls="summary-honey">Overview <span aria-hidden="true">+</span></button><button type="button" class="cite-button" data-cite="honeychart">Cite</button></div>
-        <div class="paper-summary" id="summary-honey" hidden><p>HoneyChart generates Helm charts for open-source honeypots through a web interface, streamlining their deployment on Kubernetes.</p></div>
+    <article class="publication entry" data-categories="systems" id="honeychart">
+      <div class="venue">ESORICS Workshops<span>2022</span></div>
+      <div>
+        <h3><a href="https://link.springer.com/chapter/10.1007/978-3-031-25460-4_18">HoneyChart: Automated Honeypot Management over Kubernetes</a></h3>
+        <p class="authors"><strong>G.&nbsp;Kokolakis</strong>, G.&nbsp;Ntousakis, I.&nbsp;Karatsoris, S.&nbsp;Antonatos, M.&nbsp;Athanatos, S.&nbsp;Ioannidis</p>
+        <div class="paper-actions">
+          <a href="https://link.springer.com/chapter/10.1007/978-3-031-25460-4_18">Publication</a>
+          <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="summary-honeychart">Overview</button>
+          <button type="button" data-cite="honeychart">BibTeX</button>
+        </div>
+        <p class="paper-summary" id="summary-honeychart">HoneyChart generates Helm charts for open-source honeypots through a web interface, streamlining their deployment on Kubernetes.</p>
       </div>
     </article>
 
-    <article class="publication" data-categories="all systems" id="defcode" hidden>
-      <div class="paper-meta"><span class="venue preprint">Under submission</span><span class="topic">Autonomous exploitation</span></div>
-      <div class="paper-body">
+    <article class="publication entry" data-categories="systems" id="defcode">
+      <div class="venue">Under submission</div>
+      <div>
         <h3>DefCode: Defensive Code Injections Against Autonomous Binary Exploitation Systems</h3>
-        <p class="authors">E. Froudakis, <strong>G. Kokolakis</strong>, R. C. Jones, Z. L. Basque, T. Baluta, R. Perdisci, A. D. Keromytis</p>
+        <p class="authors">E.&nbsp;Froudakis, <strong>G.&nbsp;Kokolakis</strong>, R.&nbsp;C.&nbsp;Jones, Z.&nbsp;L.&nbsp;Basque, T.&nbsp;Baluta, R.&nbsp;Perdisci, A.&nbsp;D.&nbsp;Keromytis</p>
         <p class="paper-description">Defensive code injections that divert autonomous exploitation agents.</p>
       </div>
     </article>
-    </div>
+
   </section>
 
-  <section class="sheet" id="experience" aria-labelledby="experience-title">
-    <p class="tab" aria-hidden="true"><b>02</b> Background</p>
-    <div class="sheet-head"><h2 id="experience-title">Research experience</h2><a class="quiet-link" href="Georgios-Kokolakis-CV.pdf" target="_blank" rel="noopener">Full CV <span aria-hidden="true">↗</span></a></div>
-    <ol class="experience-list">
-      <li class="experience-row"><span class="experience-date">2022 — present</span><div><h3>Georgia Institute of Technology</h3><p>Graduate Research Assistant · Astrolavos Lab</p></div><span class="experience-place">Atlanta, GA</span></li>
-      <li class="experience-row"><span class="experience-date">Summer 2026</span><div><h3>Meta</h3><p>Research Intern · Reality Labs Trust</p></div><span class="experience-place">Redmond, WA</span></li>
-      <li class="experience-row"><span class="experience-date">Summer 2024</span><div><h3>Voreas Laboratories</h3><p>Intern · Threat Research Team</p></div><span class="experience-place">Atlanta, GA</span></li>
-      <li class="experience-row"><span class="experience-date">2021 — 2022</span><div><h3>University of Crete</h3><p>Undergraduate Research Assistant · Distributed Computing Systems and Cybersecurity Lab</p></div><span class="experience-place">Heraklion, Greece</span></li>
+  <section id="experience" aria-labelledby="experience-title">
+    <div class="section-heading">
+      <h2 id="experience-title">Experience</h2>
+      <a href="Georgios-Kokolakis-CV.pdf" download>Download CV</a>
+    </div>
+    <ol>
+      <li class="entry">
+        <span class="dates">2022 to present</span>
+        <div><h3>Georgia Institute of Technology</h3><p>Graduate Research Assistant · Astrolavos Lab</p></div>
+        <span class="place">Atlanta, GA</span>
+      </li>
+      <li class="entry">
+        <span class="dates">Summer 2026</span>
+        <div><h3>Meta</h3><p>Research Intern · Reality Labs Trust</p></div>
+        <span class="place">Redmond, WA</span>
+      </li>
+      <li class="entry">
+        <span class="dates">Summer 2024</span>
+        <div><h3>Voreas Laboratories</h3><p>Intern · Threat Research Team</p></div>
+        <span class="place">Atlanta, GA</span>
+      </li>
+      <li class="entry">
+        <span class="dates">2021 to 2022</span>
+        <div><h3>University of Crete</h3><p>Undergraduate Research Assistant · Distributed Computing Systems and Cybersecurity Lab</p></div>
+        <span class="place">Heraklion, Greece</span>
+      </li>
     </ol>
   </section>
 
-  <section class="sheet" aria-labelledby="education-title">
-    <p class="tab" aria-hidden="true"><b>03</b> Education</p>
-    <div class="sheet-head"><h2 id="education-title">Degrees</h2></div>
-    <div class="education-grid">
-      <div class="education-item"><span class="education-years">2022 to Spring 2028 · expected</span><h3>Ph.D., Electrical &amp; Computer Engineering</h3><p>Georgia Institute of Technology</p></div>
-      <div class="education-item"><span class="education-years">2018 to 2022</span><h3>B.Sc., Computer Science</h3><p>University of Crete</p></div>
+  <section id="education" aria-labelledby="education-title">
+    <div class="section-heading">
+      <h2 id="education-title">Education</h2>
     </div>
+    <ol>
+      <li class="entry">
+        <span class="dates">2022 to present</span>
+        <div><h3>Ph.D. in Electrical and Computer Engineering</h3><p>Georgia Institute of Technology · Expected spring 2028</p></div>
+      </li>
+      <li class="entry">
+        <span class="dates">2018 to 2022</span>
+        <div><h3>B.Sc. in Computer Science</h3><p>University of Crete</p></div>
+      </li>
+    </ol>
   </section>
 </main>
 
-<footer class="site-footer wrap"><div><span class="footer-name">Georgios Kokolakis</span><span class="footer-small">Atlanta, Georgia · <a href="mailto:gkokolakis6@gatech.edu">Get in touch</a></span></div><div class="footer-right"><button class="bug-button" type="button" aria-label="Find the harmless bug"><span class="tiny-bug" aria-hidden="true"><i></i></span><span id="bug-label">One harmless bug.</span></button><span class="copyright">© 2026</span></div></footer>
+<footer class="wrap site-footer">
+  <span>© 2026 Georgios Kokolakis · Atlanta, GA</span>
+  <button type="button" class="bug-button" aria-pressed="false">
+    <img src="bug.svg" width="20" height="20" alt="">
+    <span id="bug-label">One harmless bug.</span>
+  </button>
+</footer>
 
-<dialog id="citation-dialog" aria-labelledby="citation-title"><div class="dialog-heading"><div><p class="dialog-kicker">BibTeX</p><h2 id="citation-title">Cite this work</h2></div><button class="close-dialog" type="button" aria-label="Close citation">×</button></div><pre id="citation-text"></pre><div class="dialog-bottom"><span id="copy-status" aria-live="polite"></span><button class="copy-button" type="button">Copy citation</button></div></dialog>
+<dialog id="citation-dialog" aria-labelledby="citation-title">
+  <div class="dialog-heading">
+    <h2 id="citation-title">BibTeX</h2>
+    <button class="close-dialog" type="button" aria-label="Close citation">×</button>
+  </div>
+  <pre id="citation-text"></pre>
+  <div class="dialog-bottom">
+    <span id="copy-status" aria-live="polite"></span>
+    <button class="copy-button" type="button">Copy citation</button>
+  </div>
+</dialog>
 </body>
 </html>

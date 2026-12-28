@@ -1,26 +1,44 @@
 'use strict';
 
 const filters = document.querySelectorAll('[data-filter]');
-const publications = document.querySelectorAll('.publication');
-filters.forEach(button => button.addEventListener('click', () => {
-  const category = button.dataset.filter;
-  filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+const publications = [...document.querySelectorAll('.publication')];
+const statusLine = document.getElementById('filter-status');
+
+function filterPapers(category) {
+  filters.forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+  });
   let count = 0;
   publications.forEach(paper => {
     paper.hidden = category !== 'all' && !paper.dataset.categories.split(' ').includes(category);
     if (!paper.hidden) count++;
   });
-  document.getElementById('filter-status').textContent = `Showing ${count} ${category === 'selected' ? 'selected publications' : 'works'}.`;
-  document.querySelector('.section-note').textContent = category === 'selected' ? 'Selected work, newest first' : `${count} works`;
-}));
+  statusLine.textContent = `Showing ${count} of ${publications.length} publications.`;
+}
 
-document.querySelectorAll('.summary-toggle').forEach(button => button.addEventListener('click', () => {
+function showLinkedPaper() {
+  const paper = publications.find(item => '#' + item.id === location.hash);
+  if (!paper || !paper.hidden) return;
+  filterPapers('all');
+  paper.scrollIntoView();
+}
+
+filters.forEach(button => {
+  button.addEventListener('click', () => filterPapers(button.dataset.filter));
+});
+document.querySelector('.filters').hidden = false;
+filterPapers('selected');
+showLinkedPaper();
+window.addEventListener('hashchange', showLinkedPaper);
+
+document.querySelectorAll('.summary-toggle').forEach(button => {
   const summary = document.getElementById(button.getAttribute('aria-controls'));
-  const expanded = button.getAttribute('aria-expanded') === 'true';
-  button.setAttribute('aria-expanded', String(!expanded));
-  button.querySelector('span').textContent = expanded ? '+' : '−';
-  summary.hidden = expanded;
-}));
+  summary.hidden = true;
+  button.addEventListener('click', () => {
+    summary.hidden = !summary.hidden;
+    button.setAttribute('aria-expanded', String(!summary.hidden));
+  });
+});
 
 const citations = {
   fuzzwarp: `@inproceedings{kokolakis2027fuzzwarp,
@@ -74,23 +92,27 @@ document.querySelector('.copy-button').addEventListener('click', async () => {
   }
 });
 
-const navLinks = document.querySelectorAll('.nav-link');
-navLinks.forEach(link => link.addEventListener('click', () => {
-  navLinks.forEach(item => item.classList.toggle('active', item === link));
-}));
-if ('IntersectionObserver' in window) {
-  const spy = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) navLinks.forEach(item => item.classList.toggle('active', item.getAttribute('href') === `#${entry.target.id}`));
-  }), { rootMargin: '-30% 0px -65% 0px' });
-  navLinks.forEach(link => {
-    const section = document.querySelector(link.getAttribute('href'));
-    if (section) spy.observe(section);
-  });
-}
-
 document.querySelector('.bug-button').addEventListener('click', event => {
   const button = event.currentTarget;
-  const found = button.classList.toggle('found');
+  const found = button.getAttribute('aria-pressed') !== 'true';
+  button.setAttribute('aria-pressed', String(found));
   document.getElementById('bug-label').textContent = found ? 'Found it. This one can stay.' : 'One harmless bug.';
-  button.setAttribute('aria-label', found ? 'Reset the harmless bug' : 'Find the harmless bug');
 });
+
+// Keep the section links accurate after filtering papers or opening an overview.
+const links = [...document.querySelectorAll('.site-header nav a[href^="#"]')];
+const sections = links.map(link => document.querySelector(link.hash));
+function updateNavigation() {
+  const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+  const active = atBottom ? sections.length - 1 :
+    sections.reduce((last, section, i) => section.getBoundingClientRect().top <= 130 ? i : last, 0);
+  links.forEach((link, i) => {
+    if (i === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', updateNavigation, { passive: true });
+if ('ResizeObserver' in window) new ResizeObserver(updateNavigation).observe(document.body);
+updateNavigation();
+
+document.documentElement.classList.add('interactive');
