@@ -60,7 +60,7 @@ a:hover, button:hover, .bio a { text-decoration: underline; text-decoration-thic
 .skip-link:focus { display: inline-block; margin: 15px; }
 
 /* Navigation and introduction */
-.site-header, .home, .site-header nav, .site-header nav a {
+.site-header, .site-header nav, .site-header nav a {
   display: flex;
   align-items: center;
 }
@@ -70,9 +70,7 @@ a:hover, button:hover, .bio a { text-decoration: underline; text-decoration-thic
   border-bottom: 1px solid var(--line);
 }
 .site-header a { color: var(--ink); }
-.home { gap: 11px; font: 600 17px/1 var(--mono); letter-spacing: -.055em; }
-.home:hover { text-decoration: none; }
-.home:hover img { transform: rotate(-12deg); }
+.home { font: 600 17px/1 var(--mono); letter-spacing: -.055em; }
 .site-header nav { gap: clamp(20px, 3vw, 36px); font-size: 17px; font-weight: 500; }
 .site-header nav a { min-height: 44px; gap: 3px; }
 .site-header nav a:hover, .site-header [aria-current] { color: var(--blue); }
@@ -163,20 +161,12 @@ main > section + section { margin-top: 52px; }
 .paper-description, .paper-summary { margin-top: 6px; color: var(--text); text-wrap: pretty; }
 .dates { font-variant-numeric: tabular-nums; color: var(--text); }
 .site-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 24px;
   border-top: 1px solid var(--line);
   padding-block: 24px 42px;
   margin-top: 72px;
   font-size: 15px;
   color: var(--muted);
 }
-.bug-button { display: flex; align-items: center; gap: 10px; min-height: 40px; color: inherit; }
-.bug-button img { transition: transform .25s ease; }
-.bug-button[aria-pressed="true"] img { transform: translateX(-6px) rotate(-28deg); }
 
 /* Paper page */
 .paper-page { max-width: 750px; padding-bottom: 64px; }
@@ -233,8 +223,6 @@ dialog::backdrop { background: rgb(14 25 45 / 38%); }
 @media (max-width: 700px) {
   body { font-size: 17px; }
   .site-header { min-height: 64px; }
-  .home span { display: none; }
-  .home img { width: 27px; height: 27px; }
   .site-header nav { font-size: 16px; gap: clamp(14px, 4vw, 22px); }
   #about { margin-top: 34px; grid-template-columns: 1fr 26%; align-items: center; }
   h1 { font-size: clamp(33px, 10.4vw, 46px); }
@@ -264,6 +252,10 @@ dialog::backdrop { background: rgb(14 25 45 / 38%); }
   .contacts li:first-child { width: 100%; }
   .contacts li:first-child a { width: max-content; }
 }
+@media (max-width: 460px) {
+  .home { display: none; }
+  .site-header nav { width: 100%; justify-content: space-between; }
+}
 @media (max-width: 380px) {
   :root { --gutter: 16px; }
   .site-header nav { font-size: 15px; gap: 12px; }
@@ -276,13 +268,10 @@ dialog::backdrop { background: rgb(14 25 45 / 38%); }
   .site-header nav { gap: 10px; }
   .site-header nav svg { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bug-button img { transition: none; }
-}
 @media print {
   body { color: black; background: white; font-size: 11pt; }
   .wrap { width: 100%; }
-  .site-header, .filters, .paper-actions, .bug-button, .paper-nav { display: none; }
+  .site-header, .filters, .paper-actions, .paper-nav { display: none; }
   .publication[hidden] { display: grid !important; }
   .entry { break-inside: avoid; }
   #about, main > section + section { margin-top: 24px; }
