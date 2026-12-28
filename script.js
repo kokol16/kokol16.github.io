@@ -92,13 +92,6 @@ document.querySelector('.copy-button').addEventListener('click', async () => {
   }
 });
 
-document.querySelector('.bug-button').addEventListener('click', event => {
-  const button = event.currentTarget;
-  const found = button.getAttribute('aria-pressed') !== 'true';
-  button.setAttribute('aria-pressed', String(found));
-  document.getElementById('bug-label').textContent = found ? 'Found it. This one can stay.' : 'One harmless bug.';
-});
-
 // Keep the section links accurate after filtering papers or opening an overview.
 const links = [...document.querySelectorAll('.site-header nav a[href^="#"]')];
 const sections = links.map(link => document.querySelector(link.hash));
