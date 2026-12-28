@@ -10,5 +10,5 @@ Open `index.html` in a browser or run `python3 -m http.server 8766 --bind 127.0.
 - Keep BibTeX entries in `script.js` in sync with the `data-cite` attributes on citation buttons.
 - Keep the citation metadata in `fuzzwarp.html` and the local copy of the paper in `fuzzwarp.ndss27.pdf` together.
 - To update the CV, replace `Georgios-Kokolakis-CV.pdf`.
-- Both pages use `style.css`. The wider portrait is `georgios-portrait.webp` and the close-up is `georgios.webp`. The little blue beetle doubles as the favicon.
+- Both pages use `style.css`. The wider portrait is `georgios-portrait.webp` and the close-up is `georgios.webp`.
 - Newsreader and Source Sans 3 are served locally. Their licenses are in `FONT-LICENSES.txt`.
