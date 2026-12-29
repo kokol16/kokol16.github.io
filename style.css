@@ -66,11 +66,9 @@ a:hover, button:hover, .bio a { text-decoration: underline; text-decoration-thic
 }
 .site-header {
   min-height: 76px;
-  justify-content: space-between;
   border-bottom: 1px solid var(--line);
 }
 .site-header a { color: var(--ink); }
-.home { font: 600 17px/1 var(--mono); letter-spacing: -.055em; }
 .site-header nav { gap: clamp(20px, 3vw, 36px); font-size: 17px; font-weight: 500; }
 .site-header nav a { min-height: 44px; gap: 3px; }
 .site-header nav a:hover, .site-header [aria-current] { color: var(--blue); }
@@ -253,7 +251,6 @@ dialog::backdrop { background: rgb(14 25 45 / 38%); }
   .contacts li:first-child a { width: max-content; }
 }
 @media (max-width: 460px) {
-  .home { display: none; }
   .site-header nav { width: 100%; justify-content: space-between; }
 }
 @media (max-width: 380px) {
